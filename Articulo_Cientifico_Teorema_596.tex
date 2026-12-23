@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent{\small\textbf{Tabla \thetablacnt:} #1}\par\medskip}
+
+\newcounter{thm}[section]
+\renewcommand{\thethm}{\thesection.\arabic{thm}}
+\newenvironment{teorema}[1][]{\refstepcounter{thm}\par\medskip\noindent\textbf{Teorema \thethm}\ifx&#1&\else\ \textbf{(#1)}\fi.\ \itshape}{\par\medskip}
+\newenvironment{proposicion}[1][]{\refstepcounter{thm}\par\medskip\noindent\textbf{Proposici\'on \thethm}\ifx&#1&\else\ \textbf{(#1)}\fi.\ \itshape}{\par\medskip}
+\newenvironment{demostracion}{\par\noindent\textit{Demostraci\'on.}\ }{\hfill$\square$\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Refuerzo Cuadr\'atico por $g_z^2$ de la Cota Universal de $P$ en el R\'egimen $c = 2$ del Nivel Triprimo $N_3$}\\[0.6em]
+{\large Teorema \#596 del \'Indice Maestro de MILO (\path{cota_reforzada_P_gz_c2})}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad---\quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 22 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En el marco del problema abierto de la existencia de un cuadrado m\'agico $3\times 3$ estrictamente positivo de nueve cuadrados perfectos distintos ($9/9$), y dentro de la Secci\'on 8.10 del nivel triprimo $N_3$ (r\'egimen $c = 2$ con primo $q$ central), se demuestra y certifica formalmente en Lean 4.36.0 + Mathlib el Teorema \#596 (\path{cota_reforzada_P_gz_c2}). El resultado establece que si $P > 0$, $K_A \neq 0$, $g_z \mid K_A$ y se cumple la cota universal $P^4 K_A^2 < 289 F^4 P^2 Q^3$, entonces la cota sobre $P$ se comprime cuadr\'aticamente por el factor $g_z^2$ hasta $g_z^2 P^2 < 289 F^4 Q^3$. Se formalizan adem\'as cinco motores estructurales: positividad forzada ($Q > 0$, $F \neq 0$) y cota lineal $|g_z P| < 17 F^2 |q_0|^3$ cuando $Q = q_0^2$; principio universal de compresi\'on para cota arbitraria $C$, solo $P \neq 0$ y cofactor $k = K_A/g_z$; criterio directo de cierre por saturaci\'on ($289 F^4 Q^3 \le g_z^2 P^2 \Rightarrow \bot$); puente completo desde la ecuaci\'on bruta de $c = 2$; y testigos exactos de necesidad y optimalidad fronteriza.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados m\'agicos de cuadrados $3\times 3$, nivel triprimo $N_3$, r\'egimen $c = 2$, cota reforzada $g_z^2 P^2 < 289 F^4 Q^3$, compresi\'on cuadr\'atica, saturaci\'on diof\'antica, verificaci\'on formal Lean 4.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema de los cuadrados m\'agicos de cuadrados $3\times 3$ pregunta si existen nueve enteros positivos distintos $z_1, \dots, z_9 \in \mathbb{Z}_{>0}$, primitivos, cuyos cuadrados $+z_i^2 > 0$ cumplan las ocho sumas m\'agicas iguales a $3E^2$. La literatura est\'andar —Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome y Yamagishi~\cite{RomeYamagishi2021}, y Auel y Singer~\cite{AuelSinger2023}— formula el problema en t\'erminos de curvas el\'ipticas, aritm\'etica gaussiana en $\mathbb{Z}[i]$ y desigualdades diof\'anticas.
+
+En el programa MILO, los niveles $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$) est\'an cerrados incondicionalmente. En el nivel triprimo $N_3$ ($\omega(E)=3$), la Secci\'on 8.10 combina tres resultados consecutivos en el r\'egimen $c = 2$ con $q$ central: (i) la extracci\'on de divisibilidad $g_z \mid K_A$ y $g_z^2 \mid (w_0 m)^2$ (\path{divisibilidad_gz_KA_y_w0m_c2}); (ii) la identidad global reducida por $g_z^2$ (Teorema \#595, \path{identidad_reducida_gz_c2}); y (iii) el refuerzo cuadr\'atico de la cota universal de $P$ mediante $g_z \mid K_A$, que constituye el Teorema \#596.
+
+\begin{teorema}[Teorema \#596 de MILO --- \path{cota_reforzada_P_gz_c2}]\label{thm:596}
+Para cualesquiera enteros $g_z, P, F, Q, K_A \in \mathbb{Z}$, si $P > 0$, $K_A \neq 0$, $g_z \mid K_A$ y
+\[
+P^4 K_A^2 < 289 F^4 P^2 Q^3,
+\]
+entonces se satisface la cota reforzada
+\[
+g_z^2 P^2 < 289 F^4 Q^3.
+\]
+\end{teorema}
+
+Adem\'as del enunciado oficial, este paquete certifica cinco motores estructurales: (i) las consecuencias inmediatas $Q > 0$, $F \neq 0$, $P^2 < 289 F^4 Q^3$ (si $g_z \neq 0$) y la cota lineal $|g_z P| < 17 F^2 |q_0|^3$ cuando $Q = q_0^2$; (ii) el principio universal de compresi\'on para cota arbitraria $C \in \mathbb{Z}$, relajando $P > 0$ a $P \neq 0$ y reteniendo el cofactor $k = K_A / g_z$ ($k^2 g_z^2 P^2 < C$, y en particular $4 g_z^2 P^2 < C$ si $|k| \ge 2$); (iii) el criterio de cierre por saturaci\'on ($289 F^4 Q^3 \le g_z^2 P^2 \Rightarrow \bot$); (iv) el puente directo desde la ecuaci\'on bruta de $c = 2$ en $P^2 K_A$ hasta la cota reforzada; y (v) testigos exactos de necesidad y optimalidad.
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.} El Teorema~\ref{thm:596} certifica incondicionalmente la compresi\'on cuadr\'atica $g_z^2 P^2 < 289 F^4 Q^3$ (y el cierre inmediato cuando $g_z^2 P^2 \ge 289 F^4 Q^3$) dentro del r\'egimen $c = 2$ con $q$ central de la Secci\'on 8.10. Es una herramienta de acotaci\'on y exclusi\'on dentro de $N_3$; no cierra por s\'i sola todo el nivel triprimo $N_3$ ni resuelve el problema global $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Compresi\'on universal, cofactor $k$ y consecuencias (Motores 1 y 2)}
+
+La estructura algebraica del Teorema~\ref{thm:596} combina dos mecanismos elementales: la no anulaci\'on del cofactor $k = K_A / g_z$ (que aporta $k^2 \ge 1$) y la cancelaci\'on de $P^2 > 0$ en desigualdades estrictas sobre $\mathbb{Z}$.
+
+\begin{proposicion}[Motores 1 y 2]\label{prop:m12}
+En las declaraciones \path{consecuencias_positividad_y_cota_lineal_596} y \path{principio_compresion_universal_y_cofactor_596}:
+\begin{enumerate}
+\item Bajo las hip\'otesis del Teorema~\ref{thm:596}, necesariamente $Q > 0$ y $F \neq 0$. Adem\'as, si $g_z \neq 0$ se recupera $P^2 < 289 F^4 Q^3$, y si $Q = q_0^2$ entonces $|g_z P| < 17 F^2 |q_0|^3$.
+\item Para cualesquiera $g_z, P, C, k \in \mathbb{Z}$ con $P \neq 0$ y $k \neq 0$, si $P^4 (g_z k)^2 < C P^2$, entonces $k^2 g_z^2 P^2 < C$, $g_z^2 P^2 < C$, y si $|k| \ge 2$ entonces $4 g_z^2 P^2 < C$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{demostracion}
+Para (2), como $P \neq 0$, se tiene $P^2 > 0$. Reescribiendo $P^4 (g_z k)^2 = P^2 (k^2 g_z^2 P^2)$ y $C P^2 = P^2 C$, la cancelaci\'on de $P^2 > 0$ en la desigualdad estricta entrega $k^2 g_z^2 P^2 < C$. Como $k \neq 0$ es entero, $k^2 \ge 1$, luego $g_z^2 P^2 \le k^2 g_z^2 P^2 < C$; si $|k| \ge 2$, entonces $k^2 \ge 4$ y $4 g_z^2 P^2 \le k^2 g_z^2 P^2 < C$.
+
+Para (1), tomando $C = 289 F^4 Q^3$ se obtiene $0 \le g_z^2 P^2 < 289 F^4 Q^3$. Si $F = 0$, el segundo miembro ser\'ia $0$, imposible; si $Q \le 0$, entonces $Q^3 \le 0$ y $289 F^4 Q^3 \le 0$, tambi\'en imposible. Si $g_z \neq 0$, entonces $g_z^2 \ge 1$ y $P^2 \le g_z^2 P^2 < 289 F^4 Q^3$. Finalmente, cuando $Q = q_0^2$, se tiene $289 F^4 Q^3 = (17 F^2 |q_0|^3)^2$, de modo que $|g_z P|^2 < (17 F^2 |q_0|^3)^2$ y, al ser ambas bases no negativas, $|g_z P| < 17 F^2 |q_0|^3$.
+\end{demostracion}
+
+\section{Saturaci\'on, puente a $c = 2$ y necesidad de hip\'otesis (Motores 3, 4 y 5)}
+
+El Motor 3 (\path{cierre_por_saturacion_gz_596}) formula el teorema como criterio inmediato de cierre: en cuanto $g_z^2 P^2 \ge 289 F^4 Q^3$, queda descartada cualquier soluci\'on con $K_A \neq 0$ y $g_z \mid K_A$. El Motor 4 (\path{puente_completo_divisibilidad_y_cota_c2_596}) enlaza este resultado directamente con la ecuaci\'on bruta de $c = 2$:
+\[
+P^2 K_A = F^2 (\eta S A_1 + 2 F z_0 \tilde{u} B_1 + 4 s_d w_0 m z_0 I).
+\]
+Bajo $\gcd(g_z, P^2) = 1$, $g_z \mid A_1$ y $g_z \mid z_0$, el segundo miembro es m\'ultiplo de $g_z$, de modo que $g_z \mid P^2 K_A$ y por coprimalidad $g_z \mid K_A$; aplicando el Teorema~\ref{thm:596} resulta $g_z^2 P^2 < 289 F^4 Q^3$.
+
+Para ilustrar la compresi\'on cuantitativa producida por los Motores 1 y 2 cuando $Q = q_0^2$, la Tabla 1 muestra el techo exacto $17 F^2 q_0^3$ sobre $|g_z P|$ tanto en el r\'egimen general ($|k| \ge 1$) como en el r\'egimen de cofactor no trivial ($|k| \ge 2$):
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{$(F, Q = q_0^2)$} & \textbf{$289 F^4 Q^3 = (17 F^2 q_0^3)^2$} & \textbf{M\'ax. $|g_z P|$ ($|k| \ge 1$)} & \textbf{M\'ax. $|g_z P|$ ($|k| \ge 2$)} & \textbf{Saturaci\'on (Motor 3)} \\
+\hline
+$(1, 1)$ & $289 = 17^2$ & $16$ & $8$ & $|g_z P| \ge 17$ \\
+$(1, 4)$ & $18\,496 = 136^2$ & $135$ & $67$ & $|g_z P| \ge 136$ \\
+$(1, 9)$ & $210\,681 = 459^2$ & $458$ & $229$ & $|g_z P| \ge 459$ \\
+$(5, 1)$ & $180\,625 = 425^2$ & $424$ & $212$ & $|g_z P| \ge 425$ \\
+$(13, 1)$ & $8\,254\,129 = 2873^2$ & $2872$ & $1436$ & $|g_z P| \ge 2873$ \\
+$(17, 1)$ & $24\,137\,569 = 4913^2$ & $4912$ & $2456$ & $|g_z P| \ge 4913$ \\
+\hline
+\end{tabular}
+\tablacaption{Compresi\'on cuantitativa exacta de $|g_z P|$ para escalas cuadradas $Q = q_0^2$ bajo los Motores 1--3.}
+\end{center}
+
+Por su parte, el Motor 5 (\path{necesidad_hipotesis_y_testigos_596}) verifica la necesidad estricta de $K_A \neq 0$ y $g_z \mid K_A$ junto con la optimalidad fronteriza en $F = Q = 1$:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|p{5.8cm}|}
+\hline
+\textbf{Caso en Motor 5} & \textbf{$(g_z, P, F, Q, K_A)$} & \textbf{Verificaci\'on exacta en $\mathbb{Z}$} \\
+\hline
+Sin $K_A \neq 0$ & $(20, 1, 1, 1, 0)$ & $0 < 289$ cierta, pero $g_z^2 P^2 = 400 \not< 289$. \\
+Sin $g_z \mid K_A$ & $(20, 1, 1, 1, 1)$ & $1 < 289$ cierta, pero $20 \nmid 1$ y $400 \not< 289$. \\
+Testigo admisible \'optimo & $(4, 4, 1, 1, 4)$ & $g_z^2 P^2 = 256 < 289$ (m\'aximo cuadrado $< 289$). \\
+Frontera de saturaci\'on & $(17, 1, 1, 1, 17)$ & $g_z^2 P^2 = 289 = 289 F^4 Q^3$ (cierre por Motor 3). \\
+\hline
+\end{tabular}
+\tablacaption{Testigos exactos de necesidad de hip\'otesis y frontera de saturaci\'on certificados en Motor 5.}
+\end{center}
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La compilaci\'on en serie en Lean 4.36.0 + Mathlib (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) produjo \path{EXIT_CODE_1 = 0} y \path{EXIT_CODE_2 = 0}, con cero errores, cero advertencias, cero \path{sorry}, cero \path{sorryAx}, sin \path{native_decide} y solo axiomas est\'andar. La verificaci\'on independiente en SymPy 1.14.0 (\path{PRUEBAS/verificar_teorema_596_sympy.py}) devolvi\'o \path{ALL_OK}.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.5cm}|p{5.7cm}|p{3.8cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico certificado} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{cota_reforzada_P_gz_c2} & Teorema \#596 oficial en $\mathbb{Z}$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{consecuencias_positividad_y_cota_lineal_596} & Motor 1: $Q>0, F\neq 0$ y cota lineal. & \path{propext, Classical.choice, Quot.sound} \\
+\path{principio_compresion_universal_y_cofactor_596} & Motor 2: cota $C$, $P\neq 0$ y cofactor $k$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{cierre_por_saturacion_gz_596} & Motor 3: cierre si $g_z^2 P^2 \ge 289 F^4 Q^3$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{puente_completo_divisibilidad_y_cota_c2_596} & Motor 4: puente desde $P^2 K_A = F^2(\dots)$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_596} & Motor 5: contraejemplos y frontera $256/289$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{teorema_596_maestro} & S\'intesis unificada del paquete \#596. & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal y axiomas certificados en Lean 4.36.0 + Mathlib para el Teorema \#596.}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A. Bremner, \textit{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} A. J. Cain, \textit{Nine Squares: A Survey of the $3\times 3$ Magic Square of Squares Problem}, manuscrito de revisi\'on, 2019.
+\bibitem{RomeYamagishi2021} N. Rome y S. Yamagishi, \textit{On the existence of magic squares of squares}, arXiv:2109.13946, 2021.
+\bibitem{AuelSinger2023} A. Auel y M. Singer, \textit{Rational points on magic squares of squares}, manuscrito, 2023.
+\bibitem{MILOFuente} Proyecto MILO, \textit{M\'odulo formal \path{FORMAL_N3/AuditoriaSeccion8_10.lean}}, l\'ineas 149--180 (Secci\'on 8.10), 2026.
+\bibitem{MILODemo596} G. A. Rojas Avil\'es, \textit{Demostraci\'on completa del Teorema \#596 de MILO (\path{Demostracion_Completa_Teorema_596.pdf})}, paquete adjunto, 2026.
+\end{thebibliography}
+
+\end{document}

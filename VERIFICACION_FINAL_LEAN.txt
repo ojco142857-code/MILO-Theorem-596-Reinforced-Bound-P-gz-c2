@@ -1,0 +1,41 @@
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+==================================================
+Teorema #596 de MILO — cota_reforzada_P_gz_c2 (Seccion 8.10)
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-22 16:39:00
+Toolchain: leanprover/lean4:v4.36.0
+Fuente en proyecto: FORMAL_N3/AuditoriaSeccion8_10.lean (lineas 149-180)
+
+1. EJECUCION EN SERIE (LEAN_NUM_THREADS=1, -j 1)
+------------------------------------------------
+- Modulo 1: Teorema596CotaReforzadaPGzC2.lean -> EXIT_CODE_1: 0
+- Modulo 2: Teorema596CotaReforzadaPGzC2Verificado.lean -> EXIT_CODE_2: 0
+- Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+- Procesos Lean activos al cierre (LEAN_ACTIVOS): 0
+
+2. AXIOMAS CERTIFICADOS (#print axioms)
+---------------------------------------
+- CuadradosMagicos3x3.Nivel3.cota_reforzada_P_gz_c2
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema596.consecuencias_positividad_y_cota_lineal_596
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema596.principio_compresion_universal_y_cofactor_596
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema596.cierre_por_saturacion_gz_596
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema596.puente_completo_divisibilidad_y_cota_c2_596
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema596.necesidad_hipotesis_y_testigos_596
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema596.teorema_596_maestro
+    [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION INDEPENDIENTE EN SYMPY
+--------------------------------------
+- Script: PRUEBAS/verificar_teorema_596_sympy.py (SymPy 1.14.0)
+- Resultado: ALL_OK (identidades de compresion por gz^2 y P^2, cota lineal en Q=q0^2,
+  contraejemplos KA=0 y gz ∤ KA, frontera 256 < 289 y compresion |k|>=2).
+
+4. ESTADO FINAL
+---------------
+CERTIFICADO INCONDICIONALMENTE EN LEAN 4.36.0 + MATHLIB (EXCLUSIVAMENTE AXIOMAS ESTANDAR).

@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent{\small\textbf{Tabla \thetablacnt:} #1}\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa y Autocontenida del Teorema \#596 de MILO}\\[0.5em]
+{\large Refuerzo Cuadr\'atico por $g_z^2$ de la Cota Universal de $P$ en el R\'egimen $c = 2$}\\[0.5em]
+{\normalsize Identificador Lean 4: \path{cota_reforzada_P_gz_c2}}\\[0.7em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad---\quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 22 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on completa, paso a paso y sin omisiones, del Teorema \#596 del \'Indice Maestro de MILO (\path{cota_reforzada_P_gz_c2}, Secci\'on 8.10) junto con sus cinco motores estructurales. En el problema $9/9$ estrictamente positivo (nueve enteros positivos distintos $z_i \in \mathbb{Z}_{>0}$, primitivos, con cuadrados $+z_i^2 > 0$ y las ocho sumas m\'agicas iguales a $3E^2$), tras el cierre incondicional de $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$), la Secci\'on 8.10 estudia el r\'egimen $c = 2$ con primo $q$ central en el nivel triprimo $N_3$. Una vez establecida la divisibilidad $g_z \mid K_A$ (donde $g_z = \gcd(R, z_0)$), el Teorema \#596 inyecta ese factor en la cota universal $P^4 K_A^2 < 289 F^4 P^2 Q^3$ para comprimir el espacio admisible de $(g_z, P)$ hasta $g_z^2 P^2 < 289 F^4 Q^3$.
+
+\medskip\noindent\textbf{Enunciado completo del Teorema \#596 (\path{cota_reforzada_P_gz_c2}).}\par\smallskip\noindent
+\textit{Sean $g_z, P, F, Q, K_A \in \mathbb{Z}$. Si $P > 0$, $K_A \neq 0$, $g_z \mid K_A$ y $P^4 K_A^2 < 289 F^4 P^2 Q^3$, entonces}
+\[
+g_z^2 P^2 < 289 F^4 Q^3.
+\]
+
+\medskip\noindent\textbf{Motores estructurales desarrollados en esta demostraci\'on:}
+\begin{itemize}
+\item \textbf{Motor 1:} \path{consecuencias_positividad_y_cota_lineal_596}, que deduce $Q > 0$, $F \neq 0$, $P^2 < 289 F^4 Q^3$ (si $g_z \neq 0$) y la cota lineal exacta $|g_z P| < 17 F^2 |q_0|^3$ cuando $Q = q_0^2$.
+\item \textbf{Motor 2:} \path{principio_compresion_universal_y_cofactor_596}, que generaliza el mecanismo a una cota arbitraria $C \in \mathbb{Z}$ con solo $P \neq 0$ y retiene el cofactor $k = K_A / g_z$ ($k^2 g_z^2 P^2 < C$, y $4 g_z^2 P^2 < C$ si $|k| \ge 2$).
+\item \textbf{Motor 3 (\path{cierre_por_saturacion_gz_596}):} formula el criterio de exclusi\'on directa cuando $289 F^4 Q^3 \le g_z^2 P^2$.
+\item \textbf{Motor 4 (\path{puente_completo_divisibilidad_y_cota_c2_596}):} encadena la ecuaci\'on bruta de $c = 2$ en $P^2 K_A$ con la coprimalidad $\gcd(g_z, P^2) = 1$ para obtener $g_z \mid K_A$ y $g_z^2 P^2 < 289 F^4 Q^3$.
+\item \textbf{Motor 5 (\path{necesidad_hipotesis_y_testigos_596}):} verifica los contraejemplos para $K_A = 0$ y $g_z \nmid K_A$, as\'i como la frontera exacta $256 < 289$ en $F = Q = 1$.
+\end{itemize}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.} El Teorema \#596 certifica incondicionalmente la cota reforzada $g_z^2 P^2 < 289 F^4 Q^3$ y su criterio de saturaci\'on en el r\'egimen $c = 2$ con $q$ central (Secci\'on 8.10). No cierra por s\'i solo la totalidad de $N_3$ ni resuelve el problema global $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Demostraci\'on paso a paso del Teorema \#596}
+
+Supongamos que $g_z, P, F, Q, K_A \in \mathbb{Z}$ cumplen $P > 0$, $K_A \neq 0$, $g_z \mid K_A$ y $P^4 K_A^2 < 289 F^4 P^2 Q^3$.
+\begin{enumerate}
+\item \textbf{Extracci\'on del cofactor no nulo:} como $g_z \mid K_A$, existe $k \in \mathbb{Z}$ tal que $K_A = g_z k$. Si fuera $k = 0$, tendr\'iamos $K_A = g_z \cdot 0 = 0$, contradiciendo $K_A \neq 0$. Luego $k \neq 0$.
+\item \textbf{Cota cuadr\'atica sobre el cofactor:} como $k \in \mathbb{Z}$ y $k \neq 0$, se cumple $k \le -1$ o $k \ge 1$.
+\begin{itemize}
+\item Si $k < 0$, entonces $-k \ge 1$, luego $k^2 = (-k)(-k) \ge 1 \cdot 1 = 1$.
+\item Si $k > 0$, entonces $k \ge 1$, luego $k^2 = k \cdot k \ge 1 \cdot 1 = 1$.
+\end{itemize}
+En ambos casos, $1 \le k^2$.
+\item \textbf{Monoton\'ia en el primer miembro:} como $P^4 g_z^2 = (P^2 g_z)^2 \ge 0$, multiplicar $1 \le k^2$ por $P^4 g_z^2$ preserva la desigualdad:
+\[
+P^4 g_z^2 = (P^4 g_z^2)\cdot 1 \le (P^4 g_z^2) k^2 = P^4 (g_z k)^2 = P^4 K_A^2.
+\]
+\item \textbf{Encadenamiento con la cota universal y cancelaci\'on de $P^2 > 0$:} combinando la desigualdad anterior con $P^4 K_A^2 < 289 F^4 P^2 Q^3$ y factorizando $P^2$ en ambos miembros, resulta
+\[
+P^2 (g_z^2 P^2) = P^4 g_z^2 \le P^4 K_A^2 < 289 F^4 P^2 Q^3 = P^2 (289 F^4 Q^3).
+\]
+Como $P > 0$, es $P^2 > 0$. Cancelando el factor estrictamente positivo $P^2$ por la izquierda (\path{lt_of_mul_lt_mul_left}) se concluye
+\[
+g_z^2 P^2 < 289 F^4 Q^3.
+\]
+\end{enumerate}
+
+\section{Paso 2: Consecuencias de positividad y principio universal (Motores 1 y 2)}
+
+A partir de $g_z^2 P^2 < 289 F^4 Q^3$ se deducen de inmediato cuatro propiedades estructurales certificadas en el Motor 1 (\path{consecuencias_positividad_y_cota_lineal_596}):
+\begin{enumerate}
+\item \textbf{Positividad estricta del segundo miembro:} como $g_z^2 P^2 \ge 0$, necesariamente $0 < 289 F^4 Q^3$.
+\item \textbf{No anulaci\'on de $F$ y positividad de $Q$:} si $F = 0$, entonces $289 F^4 Q^3 = 0$, imposible. Si $Q \le 0$, entonces $Q^3 = Q \cdot Q^2 \le 0$ y, siendo $289 F^4 \ge 0$, resultar\'ia $289 F^4 Q^3 \le 0$, contradicci\'on; luego $Q > 0$.
+\item \textbf{Recuperaci\'on de la cota no reforzada:} si adem\'as $g_z \neq 0$, entonces $g_z^2 \ge 1$ y $P^2 \le g_z^2 P^2 < 289 F^4 Q^3$, mostrando que el Teorema \#596 comprime la cota original exactamente por un factor $g_z^2$.
+\item \textbf{Cota lineal cuando $Q = q_0^2$:} sustituyendo $Q = q_0^2$ y usando $|q_0|^2 = q_0^2$,
+\[
+|g_z P|^2 = g_z^2 P^2 < 289 F^4 (q_0^2)^3 = (17 F^2 |q_0|^3)^2.
+\]
+Como $|g_z P| \ge 0$ y $17 F^2 |q_0|^3 \ge 0$, se sigue la cota lineal exacta $|g_z P| < 17 F^2 |q_0|^3$.
+\end{enumerate}
+
+En el Motor 2 (\path{principio_compresion_universal_y_cofactor_596}) se observa que la demostraci\'on del Paso 1 no requiere $P > 0$ (basta $P \neq 0$, que ya asegura $P^2 > 0$) ni la forma particular $289 F^4 Q^3$: para cualquier cota $C \in \mathbb{Z}$ y cualquier cofactor $k \neq 0$,
+\[
+P^4 (g_z k)^2 < C P^2 \implies k^2 g_z^2 P^2 < C \implies g_z^2 P^2 < C.
+\]
+M\'as a\'un, cuando $|k| \ge 2$ (es decir, $K_A$ no es simplemente $\pm g_z$), se tiene $k^2 \ge 4$ y la compresi\'on mejora en un factor adicional de $4$: $4 g_z^2 P^2 < C$. En el caso $F = Q = 1$ ($C = 289$), esto reduce el m\'aximo de $|g_z P|$ desde $16$ ($16^2 = 256 < 289$) hasta $8$ ($4 \cdot 8^2 = 256 < 289 < 324 = 4 \cdot 9^2$). La Tabla 1 ilustra la compresi\'on exacta producida sobre $|g_z P|$ para seis escalas cuadradas $Q = q_0^2$ representativas:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{$(F, Q = q_0^2)$} & \textbf{$289 F^4 Q^3 = (17 F^2 q_0^3)^2$} & \textbf{M\'ax. $|g_z P|$ ($|k| \ge 1$)} & \textbf{M\'ax. $|g_z P|$ ($|k| \ge 2$)} & \textbf{Saturaci\'on (Motor 3)} \\
+\hline
+$(1, 1)$ & $289 = 17^2$ & $16$ & $8$ & $|g_z P| \ge 17$ \\
+$(1, 4)$ & $18\,496 = 136^2$ & $135$ & $67$ & $|g_z P| \ge 136$ \\
+$(1, 9)$ & $210\,681 = 459^2$ & $458$ & $229$ & $|g_z P| \ge 459$ \\
+$(5, 1)$ & $180\,625 = 425^2$ & $424$ & $212$ & $|g_z P| \ge 425$ \\
+$(13, 1)$ & $8\,254\,129 = 2873^2$ & $2872$ & $1436$ & $|g_z P| \ge 2873$ \\
+$(17, 1)$ & $24\,137\,569 = 4913^2$ & $4912$ & $2456$ & $|g_z P| \ge 4913$ \\
+\hline
+\end{tabular}
+\tablacaption{Compresi\'on cuantitativa exacta sobre $|g_z P|$ para escalas cuadradas $Q = q_0^2$.}
+\end{center}
+
+\section{Paso 3: Saturaci\'on y puente completo desde $c = 2$ (Motores 3 y 4)}
+
+El Motor 3 (\path{cierre_por_saturacion_gz_596}) transforma el Teorema \#596 en un test directo de imposibilidad: si $289 F^4 Q^3 \le g_z^2 P^2$, la desigualdad estricta $g_z^2 P^2 < 289 F^4 Q^3$ produce contradicci\'on inmediata.
+
+El Motor 4 (\path{puente_completo_divisibilidad_y_cota_c2_596}) conecta esta maquinaria directamente con la ecuaci\'on diof\'antica bruta de la Secci\'on 8.10:
+\[
+P^2 K_A = F^2 (\eta S A_1 + 2 F z_0 \tilde{u} B_1 + 4 s_d w_0 m z_0 I),
+\]
+junto con $\gcd(g_z, P^2) = 1$, $g_z \mid A_1$ y $g_z \mid z_0$. Escribiendo $A_1 = g_z a_1$ y $z_0 = g_z z_1$, el segundo miembro se factoriza exactamente como
+\[
+g_z \cdot F^2 (\eta S a_1 + 2 F z_1 \tilde{u} B_1 + 4 s_d w_0 m z_1 I),
+\]
+lo que certifica $g_z \mid P^2 K_A$. Como $\gcd(g_z, P^2) = 1$ (\path{IsCoprime gz (P^2)}), se deduce $g_z \mid K_A$ y, aplicando el Teorema \#596, se concluye $g_z^2 P^2 < 289 F^4 Q^3$. La Tabla 1 resume la cadena completa de los tres teoremas consecutivos de la Secci\'on 8.10 en \path{FORMAL_N3/AuditoriaSeccion8_10.lean}:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|p{4.6cm}|p{6.6cm}|}
+\hline
+\textbf{Eslab\'on} & \textbf{Declaraci\'on en Secci\'on 8.10} & \textbf{Papel en el cierre de $c = 2$ con $q$ central} \\
+\hline
+1 & \path{divisibilidad_gz_KA_y_w0m_c2} & Extrae $g_z \mid K_A$ y $g_z^2 \mid (w_0 m)^2$ desde $\gcd(g_z, P^2)=1$. \\
+2 & \path{identidad_reducida_gz_c2} (\#595) & Cancela $g_z^2$ en la identidad acoplada y a\'isla $g_z$ en el t\'ermino cruzado. \\
+3 & \path{cota_reforzada_P_gz_c2} (\#596) & Comprime $P^4 K_A^2 < 289 F^4 P^2 Q^3$ hasta $g_z^2 P^2 < 289 F^4 Q^3$. \\
+\hline
+\end{tabular}
+\tablacaption{Integraci\'on del Teorema \#596 en la cadena de reducci\'on de la Secci\'on 8.10.}
+\end{center}
+
+Para verificar num\'ericamente el funcionamiento completo del puente (Motor 4) con todos los par\'ametros estrictamente positivos, consid\'erese la instancia $g_z = 2$, $P = F = 1$, $Q = 2$, $A_1 = z_0 = w_0 m = 2$ y $S = \tilde{u} = B_1 = I = \eta = s_d = 1$:
+\begin{align*}
+P^2 K_A &= 1^2 (1\cdot 1\cdot 2 + 2\cdot 1\cdot 2\cdot 1\cdot 1 + 4\cdot 1\cdot 2\cdot 2\cdot 1) = 2 + 4 + 16 = 22, \\
+K_A &= 22 = 2 \cdot 11 \quad (g_z = 2 \mid K_A,\ k = 11,\ \gcd(2, 1^2) = 1), \\
+P^4 K_A^2 &= 484 < 2312 = 289 \cdot 1^4 \cdot 1^2 \cdot 2^3, \\
+g_z^2 P^2 &= 4 < 484 = k^2 g_z^2 P^2 < 2312 = 289 F^4 Q^3.
+\end{align*}
+El ejemplo muestra simult\'aneamente la extracci\'on $g_z \mid K_A$, la compresi\'on por $g_z^2$ (Teorema \#596) y el margen adicional aportado por el cofactor $k = 11$ (Motor 2).
+
+\section{Paso 4: Necesidad de hip\'otesis y optimalidad fronteriza (Motor 5)}
+
+El Motor 5 (\path{necesidad_hipotesis_y_testigos_596}) certifica cuatro instancias aritm\'eticas exactas en $F = Q = 1$ (donde $289 F^4 Q^3 = 289 = 17^2$):
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|p{6.0cm}|}
+\hline
+\textbf{Escenario} & \textbf{$(g_z, P, F, Q, K_A)$} & \textbf{Evaluaci\'on exacta en $\mathbb{Z}$} \\
+\hline
+Sin $K_A \neq 0$ & $(20, 1, 1, 1, 0)$ & $P > 0$, $20 \mid 0$, $0 < 289$, pero $20^2\cdot 1^2 = 400 \not< 289$. \\
+Sin $g_z \mid K_A$ & $(20, 1, 1, 1, 1)$ & $P > 0$, $K_A \neq 0$, $1 < 289$, pero $20 \nmid 1$ y $400 \not< 289$. \\
+Admisible \'optimo & $(4, 4, 1, 1, 4)$ & $4^4\cdot 4^2 = 4096 < 4624 = 289\cdot 16$, $g_z^2 P^2 = 256 < 289$. \\
+Saturaci\'on exacta & $(17, 1, 1, 1, 17)$ & $g_z^2 P^2 = 289 = 289 F^4 Q^3$ (descartado por Motor 3). \\
+\hline
+\end{tabular}
+\tablacaption{Contraejemplos de necesidad y frontera exacta de saturaci\'on en $F = Q = 1$.}
+\end{center}
+N\'otese que $16^2 = 256$ es el mayor cuadrado entero estrictamente menor que $289 = 17^2$, por lo que la cota $g_z^2 P^2 < 289$ es aritm\'eticamente \'optima cuando $F = Q = 1$ y $|k| = 1$. Asimismo, respecto a la hip\'otesis $P > 0$ del enunciado oficial: como $P$ solo interviene a trav\'es de potencias pares ($P^2$ y $P^4$), el Motor 2 demuestra que la conclusi\'on sigue siendo v\'alida bajo la hip\'otesis debilitada $P \neq 0$ (incluyendo $P < 0$); por otro lado, si $P = 0$, la hip\'otesis $P^4 K_A^2 < 289 F^4 P^2 Q^3$ degenera en $0 < 0$ y la implicaci\'on se cumple vacuamente. En contraste, tanto $K_A \neq 0$ como $g_z \mid K_A$ son estrictamente indispensables, como atestiguan los contraejemplos $(20, 1, 1, 1, 0)$ y $(20, 1, 1, 1, 1)$ de la Tabla 3.
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete consta de dos m\'odulos Lean 4.36.0 + Mathlib compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+\item \path{Teorema596CotaReforzadaPGzC2.lean}: extracto fiel y autocontenido de \path{cota_reforzada_P_gz_c2} desde \path{FORMAL_N3/AuditoriaSeccion8_10.lean} (l\'ineas 149--180), con \path{EXIT_CODE_1 = 0}.
+\item \path{Teorema596CotaReforzadaPGzC2Verificado.lean}: importa el extracto y certifica los Motores 1--5 y \path{teorema_596_maestro}, con \path{EXIT_CODE_2 = 0}.
+\end{itemize}
+El script independiente \path{PRUEBAS/verificar_teorema_596_sympy.py} (SymPy 1.14.0) confirm\'o \path{ALL_OK} para todas las identidades simb\'olicas, las cotas de compresi\'on y los testigos exactos.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.5cm}|p{5.7cm}|p{3.8cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Papel en la demostraci\'on} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{cota_reforzada_P_gz_c2} & Teorema \#596 oficial (Paso 1). & \path{propext, Classical.choice, Quot.sound} \\
+\path{consecuencias_positividad_y_cota_lineal_596} & Motor 1: $Q>0, F\neq 0$, cota lineal (Paso 2). & \path{propext, Classical.choice, Quot.sound} \\
+\path{principio_compresion_universal_y_cofactor_596} & Motor 2: cota $C$ y cofactor $k$ (Paso 2). & \path{propext, Classical.choice, Quot.sound} \\
+\path{cierre_por_saturacion_gz_596} & Motor 3: cierre por saturaci\'on (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{puente_completo_divisibilidad_y_cota_c2_596} & Motor 4: puente completo a $c = 2$ (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_596} & Motor 5: testigos y frontera (Paso 4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{teorema_596_maestro} & S\'intesis unificada del paquete (Pasos 1--4). & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Resumen de declaraciones certificadas y axiomas en Lean 4.36.0 + Mathlib.}
+\end{center}
+
+\medskip\noindent\textbf{Cierre de alcance honesto.} Todas las declaraciones compiladas exhiben \path{0 sorry}, \path{0 sorryAx}, ausencia de \path{native_decide} y dependencia exclusiva de axiomas est\'andar de Lean 4. El Teorema \#596 certifica incondicionalmente el refuerzo cuadr\'atico $g_z^2 P^2 < 289 F^4 Q^3$ en la Secci\'on 8.10; el cierre global del nivel triprimo $N_3$ y del problema $9/9$ con $\omega(E) \ge 4$ permanecen abiertos en MILO.
+
+\end{document}
